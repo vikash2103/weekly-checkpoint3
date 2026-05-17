@@ -1,0 +1,320 @@
+/* ============================================================
+   ShoppingCart.css
+   Styles for the Stationary Shop Shopping Cart Application
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f5f0e8;
+  --surface: #ffffff;
+  --accent: #2d5016;
+  --accent-light: #4a7c2f;
+  --accent-pale: #e8f0e0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555;
+  --border: #d8d0c0;
+  --selected-bg: #f0f7e8;
+  --selected-border: #4a7c2f;
+  --shadow: 0 4px 24px rgba(45, 80, 22, 0.10);
+  --radius: 16px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------
+   Wrapper
+   ---------------------------------------------------------- */
+.cart-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ----------------------------------------------------------
+   Header
+   ---------------------------------------------------------- */
+.cart-header {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--accent);
+  border-radius: var(--radius);
+  color: #fff;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.cart-header::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.store-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));
+}
+
+.cart-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.cart-subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  font-weight: 300;
+}
+
+/* ----------------------------------------------------------
+   Cart Container
+   ---------------------------------------------------------- */
+.cart-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ----------------------------------------------------------
+   Table
+   ---------------------------------------------------------- */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cart-table thead tr {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cart-table thead th {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.cart-table thead th.center,
+.cart-table td.center {
+  text-align: center;
+}
+
+/* ----------------------------------------------------------
+   Table Rows
+   ---------------------------------------------------------- */
+.cart-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.cart-row:last-child {
+  border-bottom: none;
+}
+
+.cart-row:hover {
+  background: #fafaf6;
+}
+
+.cart-row.selected {
+  background: var(--selected-bg);
+  border-left: 4px solid var(--selected-border);
+}
+
+.cart-table td {
+  padding: 18px 20px;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+/* ----------------------------------------------------------
+   Checkbox
+   ---------------------------------------------------------- */
+.cart-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  border-radius: 4px;
+}
+
+/* ----------------------------------------------------------
+   Item Name
+   ---------------------------------------------------------- */
+.item-name {
+  font-weight: 500;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-emoji {
+  font-size: 1.3rem;
+}
+
+/* ----------------------------------------------------------
+   Price Cell
+   ---------------------------------------------------------- */
+.price-cell {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.item-total {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------
+   Quantity Dropdown
+   ---------------------------------------------------------- */
+.qty-dropdown {
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 65px;
+}
+
+.qty-dropdown:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.12);
+}
+
+.qty-dropdown:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+/* ----------------------------------------------------------
+   Button Section
+   ---------------------------------------------------------- */
+.button-section {
+  padding: 28px 24px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+  background: #fafaf6;
+}
+
+.display-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(45, 80, 22, 0.25);
+}
+
+.display-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(45, 80, 22, 0.30);
+}
+
+.display-btn:active {
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------
+   Total Section
+   ---------------------------------------------------------- */
+.total-section {
+  margin: 0 24px 28px;
+  padding: 24px 32px;
+  border-radius: 12px;
+  background: var(--accent-pale);
+  border: 2px solid var(--border);
+  text-align: center;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+.total-section.has-items {
+  border-color: var(--accent);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.total-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.total-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+
+.empty-msg {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+.cart-footer {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  opacity: 0.7;
+}
